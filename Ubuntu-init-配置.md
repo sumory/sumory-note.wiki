@@ -35,7 +35,7 @@ export JAVA_HOME NODE_HOME NODE_PATH PATH
 get请求编码设置--tomcat的server.xml文件
 为了保证get数据采用UTF8编码，在server.xml中进行了如下设置 ，在8080那一行加上URIEncoding="UTF-8"
 ```
-<connector port="8080" maxthreads="150" minsparethreads="25" <br="">maxSpareThreads="75" enableLookups="false" redirectPort="8443" 
+<connector port="8080" maxthreads="150" minsparethreads="25" maxSpareThreads="75" enableLookups="false" redirectPort="8443" 
 acceptCount="100" debug="99" connectionTimeout="20000" 
 disableUploadTimeout="true" URIEncoding="UTF-8"/> 
 ```
