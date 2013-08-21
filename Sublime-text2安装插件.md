@@ -10,14 +10,16 @@ import urllib2,os; pf='Package Control.sublime-package'; ipp=sublime.installed_p
 GoSublime(Preferences菜单下，找到Package Settings，然后找到 GoSublime，再往下找到 Settings - Default配置go path)、SidebarEnhancements和Go Build
 
 安装gocode
+```
 go get github.com/nsf/gocode
 go install github.com/nsf/gocode
+```
 
 ctrl + b 打开go控制台运行程序
 
 **4. 安装JsFormat**
 
-https://github.com/jdc0589/JsFormat
+https://github.com/jdc0589/JsFormat  
 格式化javascript,ctrl + alt + f
 
 **5. DocBlockr**
@@ -30,21 +32,22 @@ https://github.com/jdc0589/JsFormat
 
 **7. livereload**
 
-安装插件LiveReload
-在chrome里安装插件https://chrome.google.com/extensions/detail/jnihajbhpnppcggbcgedagnkighmdlei，并在扩展程序里设置该插件允许文件url
+安装插件LiveReload  
+在chrome里安装插件https://chrome.google.com/extensions/detail/jnihajbhpnppcggbcgedagnkighmdlei  
+并在扩展程序里设置该插件允许文件url
 
 **8. 运行nodejs**
 
 选择菜单 Tools --> Build System --> new Build System... 
 将文件保存为 JavaScript.sublime-build
 文件内容为：
-```
-{
-        "cmd": ["node", "$file"],
-        "file_regex": "^[ ]*File \"(...*?)\", line ([0-9]*)",
-        "selector": "source.javascript"
-}
-```
 
-重新启动 Sublime Text 2. 勾选菜单 Tools --> Build System --> JavaScript
+{  
+        "cmd": ["node", "$file"],  
+        "file_regex": "^[ ]*File \"(...*?)\", line ([0-9]*)",  
+        "selector": "source.javascript"  
+}  
+
+重新启动 Sublime Text 2  
+勾选菜单 Tools --> Build System --> JavaScript  
 可以使用 Ctrl + b 来执行JavaScript 程序
