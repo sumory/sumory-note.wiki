@@ -1,0 +1,1 @@
+> slush pool作者的设计思路，[stratum协议和mining pool的创建](http://mining.bitcoin.cz/stratum-mining)
