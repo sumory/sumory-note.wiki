@@ -1,6 +1,5 @@
-
 ***
-> 参考http://qinxuye.me/article/details-about-time-module-in-python/  
+> 可以参考http://qinxuye.me/article/details-about-time-module-in-python/  
 
 **struct_time**
 
