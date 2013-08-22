@@ -169,9 +169,7 @@ calcsize(fmt)           ------ 根据所给的fmt描述的格式返回该结构�
         <tr>
             <td>!</td>
             <td>network (= big-endian)</td>
-            <td>
-                <p>standard       按原字节数</p>
-            </td>
+            <td>standard       按原字节数</td>
         </tr>
     </tbody>
 </table>
