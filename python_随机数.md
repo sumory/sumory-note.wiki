@@ -28,7 +28,8 @@ print slice1
 print list2 #原有序列并没有改变。 
 
 
-#random.choice从序列中获取一个随机元素。其函数原型为：random.choice(sequence)。参数sequence表示一个有序类型。这里要说明 一下：sequence在python不是一种特定的类型，而是泛指一系列的类型。list, tuple, 字符串都属于sequence。
+#random.choice从序列中获取一个随机元素。其函数原型为：random.choice(sequence)。参数sequence表示一个有序类型。
+#这里要说明 一下：sequence在python不是一种特定的类型，而是泛指一系列的类型。list, tuple, 字符串都属于sequence。
 print random.choice("abPython")   
 print random.choice(["JGood", "is", "a", "handsome", "boy"])  
 print random.choice(("Tuple", "List", "Dict"))  
