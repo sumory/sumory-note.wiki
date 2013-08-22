@@ -4,7 +4,7 @@
 import random
 import struct
 
- # random.randrange([start], stop[, step])，从指定范围内，按指定基数递增的集合中 获取一个随机数。
+# random.randrange([start], stop[, step])，从指定范围内，按指定基数递增的集合中 获取一个随机数。
 for i in range(5):
 	print random.randrange(1 << 2)
 
