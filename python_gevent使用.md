@@ -1,4 +1,17 @@
+
 ***
+
+
+## linux下使用
+
+#### 安装
+* apt-get install python-dev
+* apt-get install python-pip
+* apt-get install libevent-dev
+* pip install gevent
+* pip install geventhttpclient
+
+## windows下使用
 
 #### 安装
 * 安装python2.7
