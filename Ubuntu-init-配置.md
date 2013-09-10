@@ -5,6 +5,7 @@ sudo ntpdate cn.pool.ntp.org
 cn.pool.ntp.org是位于中国的公共NTP服务器，用来同步你的时间，之后再执行date查看，发现时间对了
 
 ### 安装mysql
+```
 apt-get install mysql-server mysql-client
 安装时设置root xlproot123
 注释掉my.cnf里的bind
@@ -13,6 +14,7 @@ grant all privileges  on *.* to root@'%' identified by "root";#这里才会在us
 再执行
 update user set Password=password('xlproot123') where Host="%" and User="root";
 然后远程navicat即可
+```
 
 ### Node.js
 ```
