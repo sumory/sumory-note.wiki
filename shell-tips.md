@@ -25,3 +25,9 @@ nohup ./<script_name> >/dev/null 2>&1 &
 ```
 awk '{count++;print count" "$1;cmd="bitcoind addnode "$1" onetry";cmd|getline;}' ip2.txt
 ```
+
+
+当前目录下每个文本文件的第1-3列内容，输入到上层文件夹的同名文件
+```
+ls *.txt | xargs -i -n 1 sh -c "cut -f 1-3 {} > ../{}"
+```
