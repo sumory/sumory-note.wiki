@@ -37,7 +37,7 @@ ls *.txt | xargs -i -n 1 sh -c "cut -f 1-3 {} > ../{}"
 for i in `seq 1 5`; do echo $i; done
 ```
 
-- 查找目录下大文件
+ - 查找目录下大文件
 ```
 du -sk * .??* | sort -rn | head
 ```
