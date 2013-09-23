@@ -41,3 +41,13 @@ for i in `seq 1 5`; do echo $i; done
 ```
 du -sk * .??* | sort -rn | head
 ```
+
+ - lsof
+```
+lsof -i #用以显示符合条件的进程情况，语法: lsof -i[46] [protocol][@hostname|hostaddr][:service|port]
+lsof -i :22 #查看22端口
+
+lsof -p 1 #看进程号为1的进程打开了哪些文件
+
+lsof +d /home/oracle #依照文件夹/home/oracle来搜寻，但不会打开子目录，用来显示目录下被进程开启的文件
+```
