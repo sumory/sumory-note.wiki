@@ -44,6 +44,24 @@ du -sk * .??* | sort -rn | head
 
  - lsof
 ```
+lsof是linux最常用的命令之一，通常的输出格式为：
+ 
+引用
+COMMAND     PID   USER   FD      TYPE     DEVICE     SIZE       NODE NAME
+ 
+常见包括如下几个字段：更多的可见manual。
+> COMMAND
+默认以9个字符长度显示的命令名称。可使用+c参数指定显示的宽度，若+c后跟的参数为零，则显示命令的全名
+> PID：进程的ID号
+> PPID
+父进程的IP号，默认不显示，当使用-R参数可打开。
+> PGID
+进程组的ID编号，默认也不会显示，当使用-g参数时可打开。
+> USER
+命令的执行UID或系统中登陆的用户名称。默认显示为用户名，当使用-l参数时，可显示UID。
+> FD
+是文件的File Descriptor number  
+
 lsof -i #用以显示符合条件的进程情况，语法: lsof -i[46] [protocol][@hostname|hostaddr][:service|port]
 lsof -i :22 #查看22端口
 
