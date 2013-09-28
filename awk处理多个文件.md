@@ -1,7 +1,6 @@
-
 ***
 **awk**在linux/unix下可以非常方便地处理文本和数据，可以在命令行使用，但更多的是作为一种脚本语言使用。  
-相关处理命令有NR、FNR、ARGIND、ARGV 和FILENAME
+相关处理命令有`NR`、`FNR`、`ARGIND`、`ARGV` 和`FILENAME`
 
 
 变量释义如下：
@@ -18,9 +17,9 @@
 当处理两个文件时，常用的方法有三种：  
 
 ```
-awk ‘NR==FNR{ block1; next} { block2 }’ file1 file2
-awk ‘NR==FNR{ block1 } NR>FNR{ block2 }’ file1 file2
-awk ‘NR==FNR{ block1 } NR!=FNR{ block2 }’ file1 file2
+awk 'NR==FNR{ block1; next} { block2 }' file1 file2
+awk 'NR==FNR{ block1 } NR>FNR{ block2 }' file1 file2
+awk 'NR==FNR{ block1 } NR!=FNR{ block2 }' file1 file2
 ```
   处理file1时，NR和FNR随着所读行数增加而递增，一直满足NR==FNR，从而先执行前一个命令块block1。对于1，由于此block1之后中有next命令，会直接读取file1的下一行，后面的命令块block2就不会执行。2和3中一直满足NR==FNR，后面的命令块block2就不会执行。直到读取file1结束
 
@@ -34,9 +33,9 @@ awk ‘NR==FNR{ block1 } NR!=FNR{ block2 }’ file1 file2
 `FILENAME`代表的是当前处理的文件名，可以和`ARGIND`及`ARGV`中的值想比较进行条件判断
 
 ```
-awk ‘ARGIND==1{ block1 } ARGIND==2{ block2 } ARGIND==3{ block3 }’ file1 file2 file3
-awk ‘FILENAME==ARGV[1]{ block1 } FILENAME==ARGV[2]{ block2 } FILENAME==ARGV[3]{ block3 }’ file1 file2 file3
-awk ‘FILENAME==”file1″{ block1 }FILENAME==”file2″{ block2 }FILENAME==”file3″{ block3 }’ file1 file2 file3
+awk 'ARGIND==1{ block1 } ARGIND==2{ block2 } ARGIND==3{ block3 }' file1 file2 file3
+awk 'FILENAME==ARGV[1]{ block1 } FILENAME==ARGV[2]{ block2 } FILENAME==ARGV[3]{ block3 }' file1 file2 file3
+awk 'FILENAME=="file1"{ block1 }FILENAME=="file2"{ block2 }FILENAME=="file3"{ block3 }' file1 file2 file3
 ```
 ARGIND的值分别为1、2和3时，对应的语句块block1、block2和block3处理的文件分别是file1、file2和file3。
 
