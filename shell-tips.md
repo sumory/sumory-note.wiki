@@ -1,3 +1,9 @@
+ - date
+
+```
+date --date="1 hours ago" +%Y.%m.%d.%H
+```
+
  - 杀进程
 ```
 #!/bin/bash
