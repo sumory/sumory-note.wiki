@@ -1,3 +1,52 @@
+ - 查看端口、程序使用情况
+```
+lsof -Pnl +M -i4
+COMMAND     PID     USER   FD   TYPE   DEVICE SIZE/OFF NODE NAME
+ntpd       1055      104   16u  IPv4     8372      0t0  UDP *:123 
+ntpd       1055      104   18u  IPv4     8379      0t0  UDP 127.0.0.1:123 
+ntpd       1055      104   19u  IPv4     8380      0t0  UDP 10.144.1.107:123 
+ntpd       1055      104   20u  IPv4     8381      0t0  UDP 115.28.10.145:123 
+python    12310        0   19u  IPv4 10066800      0t0  TCP 127.0.0.1:59344->127.0.0.1:8332 (ESTABLISHED)
+python    12310        0   21u  IPv4  9186767      0t0  TCP *:8888 (LISTEN)
+python    12310        0   22u  IPv4 12818777      0t0  TCP 115.28.10.145:8888->123.126.133.82:40155 (ESTABLISHED)
+python    12310        0   26u  IPv4 12818779      0t0  TCP 115.28.10.145:8888->123.126.133.82:40156 (ESTABLISHED)
+python    12310        0   27u  IPv4 12818781      0t0  TCP 115.28.10.145:8888->123.126.133.82:40157 (ESTABLISHED)
+python    12310        0   30u  IPv4 12854984      0t0  TCP 115.28.10.145:8888->123.126.133.81:46161 (ESTABLISHED)
+python    12310        0   32u  IPv4 12714830      0t0  TCP 115.28.10.145:8888->123.126.133.83:33566 (ESTABLISHED)
+python    12310        0   33u  IPv4 12714832      0t0  TCP 115.28.10.145:8888->123.126.133.83:33567 (ESTABLISHED)
+python    12310        0   34u  IPv4 12714834      0t0  TCP 115.28.10.145:8888->123.126.133.83:33568 (ESTABLISHED)
+python    12310        0   35u  IPv4 12753641      0t0  TCP 115.28.10.145:8888->123.126.133.83:47047 (ESTABLISHED)
+python    12310        0   36u  IPv4 12753642      0t0  TCP 115.28.10.145:8888->123.126.133.83:47048 (ESTABLISHED)
+python    12310        0   37u  IPv4 12753644      0t0  TCP 115.28.10.145:8888->123.126.133.83:47049 (ESTABLISHED)
+
+-P : This option inhibits the conversion of port numbers to port names for network files. Inhibiting the conver-
+sion may make lsof run a little faster. It is also useful when port name lookup is not working properly.
+-n : This option inhibits the conversion of network numbers to host names for network files. Inhibiting conversion may make lsof run faster. It is also useful when host name lookup is not working properly.
+-l : This option inhibits the conversion of user ID numbers to login names. It is also useful when login name lookup is working improperly or slowly.
++M : Enables the reporting of portmapper registrations for local TCP and UDP ports.
+-i4 : IPv4 listing only
+-i6 : IPv6 listing only
+
+
+netstat -npl
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name
+tcp        0      0 0.0.0.0:6881            0.0.0.0:*               LISTEN     6908/python
+tcp        0      0 127.0.0.1:631           0.0.0.0:*               LISTEN     5562/cupsd
+tcp        0      0 127.0.0.1:3128          0.0.0.0:*               LISTEN     6278/(squid)
+tcp        0      0 127.0.0.1:25            0.0.0.0:*               LISTEN     5854/exim4
+udp        0      0 0.0.0.0:32769           0.0.0.0:*                          6278/(squid)
+udp        0      0 0.0.0.0:3130            0.0.0.0:*                          6278/(squid)
+udp        0      0 0.0.0.0:68              0.0.0.0:*                          4583/dhclient3
+udp        0      0 0.0.0.0:6881            0.0.0.0:*                          6908/python   
+
+-t : TCP port
+-u : UDP port
+-l : Show only listening sockets.
+-p : Show the PID and name of the program to which each socket / port belongs
+-n : No DNS lookup (speed up operation)
+```
+
+
  - rsync
 ```
 #运行这个命令以后，foo bar 这两个文件夹的内容就递归神同步了，内容没有变化的文件不会被同步，bar 里多余的文件会删除
