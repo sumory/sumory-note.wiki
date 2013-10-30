@@ -38,8 +38,6 @@ set history=1000
 " 高亮显示匹配的括号
 set showmatch
 
-" 状态行显示的内容
-set statusline=%F%m%r%h%w\[POS=%l,%v][%p%%]\%{strftime(\"%d/%m/%y\ -\ %H:%M\")}
 
 " 继承前一行的缩进方式，特别适合注释
 set autoindent
