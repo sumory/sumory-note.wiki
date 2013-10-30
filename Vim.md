@@ -1,4 +1,3 @@
-
 ***
 
  - `ctr+w+h` 光标focus左侧树形目录，`ctrl+w+l` 光标focus右侧文件显示窗口。 
@@ -21,4 +20,29 @@
  - `X` 递归合拢选中结点下的所有目录
  
  <br>
- - 快捷键 `nnoremap <silent> <F5> :NERDTree<CR>`放在vimrc下
+ - 在vimrc下添加
+```
+set number
+
+" 制表符统一缩进为4
+set tabstop=4
+set softtabstop=4
+set shiftwidth=4
+
+" 用空格代替制表符
+set expandtab
+
+" 设置history文件中需要记录的行数
+set history=1000
+
+" 高亮显示匹配的括号
+set showmatch
+
+" 状态行显示的内容
+set statusline=%F%m%r%h%w\[POS=%l,%v][%p%%]\%{strftime(\"%d/%m/%y\ -\ %H:%M\")}
+
+" 继承前一行的缩进方式，特别适合注释
+set autoindent
+
+nnoremap <silent> <F5> :NERDTree<CR>
+```
